@@ -16,7 +16,7 @@ REQUIREMENTS_PATH = os.path.join(SCRIPT_DIR, "requirements.txt")
 ENV_PATH = os.path.join(SCRIPT_DIR, ".env")
 DB_PATH = os.path.join(SCRIPT_DIR, "bot.db")
 
-REQUIREMENTS_CONTENT = "python-telegram-bot==21.6\n"
+REQUIREMENTS_CONTENT = 'python-telegram-bot[job-queue]==21.6\n'
 
 ENV_TEMPLATE = """\
 BOT_TOKEN=
@@ -82,7 +82,7 @@ env_existed = ensure_env_file()
 ensure_dependencies_installed()
 
 _env = load_env_file()
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip() or _env.get("BOT_TOKEN", "").strip()
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip() or _env.get("BOT_TOKEN", "").strip() or "8688259836:AAHsOcxUlTQLQONcIEXEBWu2RNwP-OQKUYo"
 _owner_ids_raw = (
     os.environ.get("OWNER_TELEGRAM_IDS", "").strip()
     or _env.get("OWNER_TELEGRAM_IDS", "").strip()
